@@ -13,20 +13,35 @@ export default function Fx() {
     const root = document.documentElement
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+    // "Revealed" is stored in a data attribute, not a class: React rewrites className whenever a component
+    // re-renders (e.g. the project filters), which would silently hide the element again.
     let io: IntersectionObserver | undefined
+    let mo: MutationObserver | undefined
     if (!reduced && 'IntersectionObserver' in window) {
       root.classList.add('fx-reveal')
       io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             if (!e.isIntersecting) continue
-            e.target.classList.add('in')
+            e.target.setAttribute('data-revealed', '')
             io?.unobserve(e.target)
           }
         },
         { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
       )
-      document.querySelectorAll('[data-reveal]').forEach((el) => io!.observe(el))
+      const watch = (scope: ParentNode) =>
+        scope.querySelectorAll('[data-reveal]:not([data-revealed])').forEach((el) => io!.observe(el))
+      watch(document)
+      // elements rendered later (after a click, a filter change, a search) must be revealed too
+      mo = new MutationObserver((records) => {
+        for (const r of records)
+          r.addedNodes.forEach((n) => {
+            if (!(n instanceof Element)) return
+            if (n.matches('[data-reveal]:not([data-revealed])')) io!.observe(n)
+            watch(n)
+          })
+      })
+      mo.observe(document.body, { childList: true, subtree: true })
     }
 
     const onMove = (e: PointerEvent) => {
@@ -40,6 +55,7 @@ export default function Fx() {
 
     return () => {
       io?.disconnect()
+      mo?.disconnect()
       root.classList.remove('fx-reveal')
       window.removeEventListener('pointermove', onMove)
     }

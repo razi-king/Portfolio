@@ -37,7 +37,8 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+/* dark native UI: select lists, date pickers, scrollbars, autofill */
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -374,6 +375,34 @@ main, .footer { position: relative; z-index: 2; }
 .strength p { margin: 0; color: var(--text-dim); font-size: .98rem; }
 .strength .stack { margin-top: auto; padding-top: .3rem; }
 
+/* intro video (in "Why hire me") */
+.intro-video { margin: 0 0 1.6rem; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+.iv-frame {
+  position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
+  background: #05060F; border: 1px solid rgba(94, 240, 255, .3);
+  box-shadow: 0 0 0 6px rgba(94, 240, 255, .05), 0 30px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(139, 92, 255, .18);
+}
+.iv-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #05060F; }
+.iv-play {
+  position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; gap: .9rem;
+  padding: clamp(.9rem, 3vw, 1.6rem); border: 0; cursor: pointer; color: var(--text); text-align: left;
+  background: linear-gradient(transparent 45%, rgba(5, 6, 15, .85));
+}
+.iv-btn {
+  display: grid; place-items: center; flex: none; width: clamp(54px, 7vw, 72px); aspect-ratio: 1; border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet)); box-shadow: 0 0 0 8px rgba(94, 240, 255, .15), 0 0 40px rgba(94, 240, 255, .45);
+  transition: transform .3s var(--ease);
+}
+.iv-btn svg { width: 42%; height: 42%; fill: #05060F; margin-left: 8%; }
+.iv-play:hover .iv-btn, .iv-play:focus-visible .iv-btn { transform: scale(1.08); }
+.iv-play:focus-visible { outline: 2px solid var(--cyan); outline-offset: -4px; }
+.iv-label b { display: block; font: 600 clamp(1rem, 2vw, 1.2rem) / 1.2 var(--display); }
+.iv-label small { font: 400 var(--s-1) var(--mono); color: var(--text-dim); }
+.intro-video figcaption { color: var(--text-dim); font-size: 1rem; line-height: 1.6; }
+.iv-kick { display: block; margin-bottom: .5rem; font: 600 var(--s-1) var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
+@media (max-width: 960px) { .intro-video { grid-template-columns: 1fr; gap: .9rem; } }
+@media (prefers-reduced-motion: reduce) { .iv-btn { transition: none; } }
+
 /* ================================================================ departure board */
 .board {
   border: 1px solid var(--line); border-radius: var(--radius);
@@ -530,6 +559,11 @@ main, .footer { position: relative; z-index: 2; }
   box-shadow: 0 0 0 3px rgba(94, 240, 255, .15);
 }
 .field [aria-invalid='true'] { border-color: #ff7a9a; }
+/* browser autofill would otherwise paint the field light yellow/white on the dark form */
+.field input:-webkit-autofill, .field textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--text); caret-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px #0d1030 inset; transition: background-color 9999s;
+}
 .field-error { margin: 0; min-height: 1.2em; font-size: var(--s-1); color: #ff9db3; }
 .form-foot { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
 .form-status { margin: 0; color: var(--text-dim); }
@@ -618,7 +652,7 @@ main, .footer { position: relative; z-index: 2; }
 
 /* ================================================================ reveal on scroll */
 .fx-reveal [data-reveal] { transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.fx-reveal [data-reveal]:not(.in) { opacity: 0; transform: translateY(28px); }
+.fx-reveal [data-reveal]:not([data-revealed]) { opacity: 0; transform: translateY(28px); }
 
 /* ================================================================ responsive */
 @media (max-width: 1100px) {
@@ -785,6 +819,11 @@ main, .footer { position: relative; z-index: 2; }
   font: 500 16px var(--body); color: var(--text); color-scheme: dark;
   background: rgba(94, 240, 255, .04); border: 1px solid var(--line); border-radius: 6px; padding: .7rem .75rem; width: 100%;
 }
+/* the open list is drawn by the OS: give it solid dark colours, or Windows paints it light */
+.demo-field select { background-color: #0b0e26; cursor: pointer; }
+.demo-field select option, .demo-field select optgroup { background-color: #0b0e26; color: var(--text); }
+.demo-field select option:checked { background-color: #1b2a5a; color: #fff; }
+.demo-field select:hover, .demo-field input:hover { border-color: rgba(94, 240, 255, .35); }
 .demo-field select:focus-visible, .demo-field input:focus-visible { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(94, 240, 255, .15); }
 .demo-swap {
   align-self: flex-end; width: 42px; height: 46px; flex: none; cursor: pointer; font-size: 1.1rem;

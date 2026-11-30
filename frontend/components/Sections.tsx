@@ -2,6 +2,7 @@ import { BASE_PATH, board, RESUME_URL, stats, strengths, timeline, toolkit } fro
 import Architecture from './Architecture'
 import { StatusPill } from './StatusPill'
 import FlightStrip from './FlightStrip'
+import IntroVideo from './IntroVideo'
 
 export function SectionHead({ n, label, title, id, children }: { n: string; label: string; title: string; id: string; children?: React.ReactNode }) {
   return (
@@ -103,6 +104,7 @@ export function Strengths() {
       <SectionHead n="01" label="Why hire me" title="What I bring to a backend team" id="impact-title">
         Six things I do well, each with the production work that proves it.
       </SectionHead>
+      <IntroVideo />
       <div className="strengths" data-reveal>
         {strengths.map((s, i) => (
           <article className="strength spot hud" key={s.title}>

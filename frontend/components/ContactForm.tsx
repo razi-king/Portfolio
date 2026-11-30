@@ -128,7 +128,18 @@ export default function ContactForm() {
           )}
         </li>
       </ul>
-      <form className="form hud" data-reveal ref={form} onSubmit={onSubmit} noValidate>
+      <form
+        className="form hud"
+        data-reveal
+        ref={form}
+        onSubmit={onSubmit}
+        noValidate
+        onInput={(e) => {
+          // clear a field's error as soon as the visitor edits it
+          const name = (e.target as HTMLInputElement).name as Field
+          if (errors[name]) setErrors(({ [name]: _gone, ...rest }) => rest)
+        }}
+      >
         {field('name', 'Your name', <input {...aria('name')} autoComplete="name" required maxLength={80} />)}
         {field('email', 'Email', <input {...aria('email')} type="email" autoComplete="email" required />)}
         {field('subject', <>Subject <span className="optional">(optional)</span></>, <input {...aria('subject')} maxLength={120} />, true)}

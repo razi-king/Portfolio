@@ -67,10 +67,11 @@ const AIRPORTS = [HUB, ...DESTINATIONS].map((a) => ({ code: a.code, name: a.name
 const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 })
 const dur = (m: number) => `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`
 
-function isoIn(days: number) {
-  const d = new Date()
+/** yyyy-mm-dd in the visitor's local time zone (toISOString would use UTC and can be a day off) */
+function isoIn(days: number, from?: string) {
+  const d = from ? new Date(`${from}T12:00:00`) : new Date()
   d.setDate(d.getDate() + days)
-  return d.toISOString().slice(0, 10)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
 async function call<T>(path: string, init?: RequestInit): Promise<{ ok: true; data: T } | { ok: false; status: number; message: string }> {
@@ -89,8 +90,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<{ ok: true; da
 }
 
 const SLEEPING =
-  'The live Go API is asleep (free hosting spins down when idle), so this is a response recorded from the same code. Try again in about 30 seconds for a live run.'
-const NO_API = 'This copy of the site has no API configured, so it replays a response recorded from the Go service.'
+  'The live Go API is waking up (free hosting sleeps when idle), so here is a recorded Mumbai → Dubai search from the same code. Search again in about 30 seconds for a live run on your route.'
+const NO_API = 'This copy of the site has no API configured, so it replays a recorded Mumbai → Dubai search from the Go service.'
 
 /* ------------------------------------------------------------------ component */
 
@@ -106,9 +107,12 @@ export default function FareDemo() {
   const [source, setSource] = useState<'live' | 'sample'>('live')
   const [note, setNote] = useState('')
   const [reval, setReval] = useState<Record<string, RevalState>>({})
+  const [today, setToday] = useState<string | undefined>()
+  const lastDay = today ? isoIn(364, today) : undefined // the API takes departures up to 12 months out
 
   // dates depend on "today", so set them after mount to avoid a hydration mismatch
   useEffect(() => {
+    setToday(isoIn(0))
     setDate(isoIn(21))
     setRet(isoIn(28))
     if (API_URL) fetch(`${API_URL}/healthz`).catch(() => {}) // wake a sleeping free-tier API early
@@ -131,6 +135,22 @@ export default function FareDemo() {
     setReval({})
     if (from === to) {
       setError('Pick two different airports.')
+      return
+    }
+    if (!date || (roundTrip && !ret)) {
+      setError('Pick your travel dates.')
+      return
+    }
+    if (today && date < today) {
+      setError('The departure date is in the past.')
+      return
+    }
+    if (lastDay && (date > lastDay || (roundTrip && ret > lastDay))) {
+      setError('Pick dates within the next 12 months.')
+      return
+    }
+    if (roundTrip && ret < date) {
+      setError('The return date is before the departure date.')
       return
     }
     setBusy(true)
@@ -167,14 +187,18 @@ export default function FareDemo() {
       return
     }
     // both legs are revalidated in parallel, like the search
+    const check = (id: string) =>
+      call<Reval>('/api/fares/revalidate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      })
     const results = await Promise.all(
-      ids.map((id) =>
-        call<Reval>('/api/fares/revalidate', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ id }),
-        }),
-      ),
+      ids.map(async (id) => {
+        const first = await check(id)
+        // one quiet retry for a dropped connection or a slow device; real API errors are shown as-is
+        return !first.ok && first.status === 0 ? check(id) : first
+      }),
     )
     const bad = results.find((x) => !x.ok)
     if (bad && !bad.ok) {
@@ -238,12 +262,27 @@ export default function FareDemo() {
           </label>
           <label className="demo-field">
             <span>Depart</span>
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} required />
+            <input
+              type="date"
+              value={date}
+              min={today}
+              max={lastDay}
+              onChange={(e) => {
+                const d = e.target.value
+                setDate(d)
+                // keep the trip possible: the return can't be before the departure
+                if (d && ret && ret < d) {
+                  const week = isoIn(7, d)
+                  setRet(lastDay && week > lastDay ? (d > lastDay ? d : lastDay) : week)
+                }
+              }}
+              required
+            />
           </label>
           {roundTrip && (
             <label className="demo-field">
               <span>Return</span>
-              <input type="date" value={ret} min={date} onChange={(e) => setRet(e.target.value)} required />
+              <input type="date" value={ret} min={date || today} max={lastDay} onChange={(e) => setRet(e.target.value)} required />
             </label>
           )}
           <button className="btn btn-primary demo-go" type="submit" disabled={busy}>

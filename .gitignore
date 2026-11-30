@@ -8,3 +8,4 @@ dist/
 .idea/
 /backend/server
 /backend/worker
+/video/out/
