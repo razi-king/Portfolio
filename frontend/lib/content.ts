@@ -43,6 +43,8 @@ export const RESUME_URL = process.env.NEXT_PUBLIC_HAS_RESUME ? `${process.env.NE
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '')
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+/** Public address of the site, no trailing slash (custom domain on Vercel). */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://razi-king.github.io/Portfolio'
 
 /** Headline numbers in the hero. Every one is backed by something on the page below. */
 export const stats = [
