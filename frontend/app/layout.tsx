@@ -7,8 +7,9 @@ import '@fontsource/instrument-sans/latin-600.css'
 import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/jetbrains-mono/latin-600.css'
 import './globals.css'
+import { SITE_URL } from '@/lib/content'
 
-const SITE = 'https://razi-king.github.io/Portfolio/'
+const SITE = `${SITE_URL}/`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

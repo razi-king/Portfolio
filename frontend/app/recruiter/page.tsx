@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { BASE_PATH, board, projects, RESUME_URL, stats, strengths, timeline, toolkit } from '@/lib/content'
+import { BASE_PATH, board, projects, RESUME_URL, SITE_URL, stats, strengths, timeline, toolkit } from '@/lib/content'
 import PrintButton from '@/components/PrintButton'
 
 export const metadata: Metadata = {
@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 }
 
 const EMAIL = 'raziinsane@gmail.com'
-const SITE = 'razi-king.github.io/Portfolio'
+const SITE = SITE_URL.replace(/^https?:\/\//, '')
 
 export default function Recruiter() {
   const work = timeline[0]
