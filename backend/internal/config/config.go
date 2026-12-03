@@ -37,7 +37,7 @@ func Load() Config {
 		Port:                   env("PORT", "8080"),
 		DatabaseURL:            os.Getenv("DATABASE_URL"),
 		AMQPURL:                os.Getenv("AMQP_URL"),
-		AllowedOrigins:         split(env("ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173,https://razi-king.github.io")),
+		AllowedOrigins:         split(env("ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173,https://raziking.com,https://www.raziking.com,https://razi-king.github.io")),
 		RunWorker:              envBool("RUN_WORKER", true),
 		SMTPHost:               os.Getenv("SMTP_HOST"),
 		SMTPPort:               env("SMTP_PORT", "587"),

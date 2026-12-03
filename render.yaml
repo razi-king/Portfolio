@@ -1,20 +1,38 @@
-# Render Blueprint: deploys the Go API (with the email worker running in-process).
-# Render dashboard → New → Blueprint → pick this repo. Then fill in the secret values.
+# Render Blueprint: the portfolio API plus five of the Go projects, all on the free plan.
+#
+# Deploy: Render dashboard → New → Blueprint → pick this repo (razi-king/Portfolio).
+# Each service below builds from its own GitHub repo (the `repo` field).
+#
+# Free-plan notes:
+#   - a free web service sleeps after 15 minutes without traffic; the next
+#     request wakes it in roughly 30-60 seconds
+#   - every service here runs with in-memory storage (no database or queue
+#     needed), so data resets when a service restarts or redeploys
+#   - to make one persistent later, add DATABASE_URL / REDIS_URL / AMQP_URL
+#     to that service in the dashboard; the code switches over by itself
+#
+# go-microservices is not here: it needs Kafka plus three services talking over
+# gRPC, which the free plan can't host. Its CI deploys it to Kubernetes instead.
+
 services:
+  # ---------------------------------------------------------------- portfolio API
   - type: web
     name: razi-portfolio-api
     runtime: docker
     plan: free
+    region: singapore
     rootDir: backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /healthz
     autoDeploy: true
+    buildFilter:
+      paths: ["backend/**"]          # frontend-only changes don't rebuild the API
     envVars:
       - key: RUN_WORKER
         value: "true"
       - key: ALLOWED_ORIGINS
-        value: https://razi-king.github.io
-      - key: FARES_SECRET      # signs fare-demo offer IDs so prices can't be edited client-side
+        value: https://raziking.com,https://www.raziking.com,https://razi-king.github.io
+      - key: FARES_SECRET            # signs fare-demo offer IDs so prices can't be edited client-side
         generateValue: true
       - key: MAIL_TO
         value: raziinsane@gmail.com
@@ -22,12 +40,69 @@ services:
         value: smtp.gmail.com
       - key: SMTP_PORT
         value: "587"
-      # Secrets: set these in the Render dashboard, never in git.
-      - key: DATABASE_URL      # Neon connection string (add ?sslmode=require)
+      # Asked for when you create the Blueprint. Never put these in git.
+      - key: SMTP_USER               # your Gmail address
         sync: false
-      - key: AMQP_URL          # CloudAMQP "Little Lemur" AMQP URL
+      - key: SMTP_PASS               # a NEW Gmail app password (16 characters)
         sync: false
-      - key: SMTP_USER         # your Gmail address
-        sync: false
-      - key: SMTP_PASS         # a NEW Gmail app password
-        sync: false
+
+  # ---------------------------------------------------------------- projects
+  - type: web
+    name: razi-flight-search
+    repo: https://github.com/razi-king/flight-search-aggregator
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+
+  - type: web
+    name: razi-booking-engine
+    repo: https://github.com/razi-king/booking-engine
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+
+  - type: web
+    name: razi-api-gateway
+    repo: https://github.com/razi-king/api-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: EMBEDDED_ECHO           # run the three demo backends inside this container
+        value: "true"
+      - key: ROUTES_FILE
+        value: /deploy/routes.single.json
+      - key: DEMO_TOKENS             # public demo: anyone can get a test token
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: web
+    name: razi-fare-alerts
+    repo: https://github.com/razi-king/fare-alerts
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ROLE                    # API + scheduler + workers in one process
+        value: all
+
+  - type: web
+    name: razi-url-shortener
+    repo: https://github.com/razi-king/url-shortener
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: ROLE                    # API + redirects + analytics consumer in one process
+        value: all

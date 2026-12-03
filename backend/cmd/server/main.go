@@ -160,8 +160,10 @@ func buildQueue(cfg config.Config) (queue.Publisher, queue.Consumer, func(), err
 }
 
 func buildMailer(cfg config.Config) mailer.Mailer {
-	if cfg.SMTPHost == "" {
-		slog.Warn("SMTP_HOST not set, emails will only be logged")
+	// All three are needed to send. With a host but no login, every send would
+	// fail and retry forever, so treat a half-filled config as "not configured".
+	if cfg.SMTPHost == "" || cfg.SMTPUser == "" || cfg.SMTPPass == "" {
+		slog.Warn("SMTP_HOST, SMTP_USER or SMTP_PASS not set, emails will only be logged")
 		return mailer.Log{}
 	}
 	return mailer.SMTP{Host: cfg.SMTPHost, Port: cfg.SMTPPort, User: cfg.SMTPUser, Pass: cfg.SMTPPass, From: cfg.MailFrom}
