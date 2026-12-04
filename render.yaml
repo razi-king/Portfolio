@@ -11,6 +11,8 @@
 #   - to make one persistent later, add DATABASE_URL / REDIS_URL / AMQP_URL
 #     to that service in the dashboard; the code switches over by itself
 #
+# expense-tracker's API keeps its data in a free Neon Postgres database (Singapore).
+#
 # go-microservices is not here: it needs Kafka plus three services talking over
 # gRPC, which the free plan can't host. Its CI deploys it to Kubernetes instead.
 
@@ -106,3 +108,26 @@ services:
     envVars:
       - key: ROLE                    # API + redirects + analytics consumer in one process
         value: all
+
+  - type: web
+    name: razi-expense-api
+    repo: https://github.com/razi-king/expense-tracker
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: expense-tracker-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://razi-king.github.io,https://raziking.com,https://www.raziking.com
+      - key: JWT_SECRET
+        generateValue: true
+      # Neon Postgres. Set in the Render dashboard, never in git.
+      - key: DATABASE_URL            # jdbc:postgresql://<host>/<db>?sslmode=require
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
