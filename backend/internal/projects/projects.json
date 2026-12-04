@@ -172,7 +172,7 @@
     "tagline": "Personal finance dashboard with secure JWT auth",
     "description": "Track spending by category and month. A Spring Boot API with stateless JWT security serves a dashboard with monthly totals, a category donut, a 6-month trend chart, and add, edit and delete for expenses. Every query is scoped to the logged-in user.",
     "category": "fullstack",
-    "status": "deploying",
+    "status": "demo",
     "highlights": [
       "Fixed critical security bugs: cross-user data access, ADMIN self-registration, token crashes",
       "Monthly summary endpoint: totals, daily average, top category, 6-month trend",
@@ -183,38 +183,42 @@
       "Spring Boot",
       "Spring Security",
       "JWT",
-      "PostgreSQL",
+      "PostgreSQL (Neon)",
       "Astro",
       "React",
       "Recharts",
       "Tailwind"
     ],
-    "repo": "https://github.com/razi-king/Expense-Tracker",
-    "featured": true
+    "repo": "https://github.com/razi-king/expense-tracker",
+    "featured": true,
+    "live": "https://razi-king.github.io/expense-tracker/"
   },
   {
     "slug": "realtime-chat",
-    "title": "Real-time Chat",
-    "tagline": "Real-time chat rooms with presence and typing indicators",
-    "description": "Create or join a room and chat live. Spring Boot runs STOMP over WebSocket (SockJS); messages are stored in MongoDB with cursor-paginated history. The React client shows who is online, who is typing, and reconnects on its own.",
+    "title": "Nexus Chat",
+    "tagline": "WhatsApp-style chats and Discord-style servers, in real time",
+    "description": "Private chats and groups with read receipts and typing indicators, plus servers with channels, roles and invite links. Spring Boot pushes messages over STOMP WebSockets, MongoDB stores them with cursor-paginated history, and Redis tracks presence and unread counts, with a fallback when Redis is down. Log in with a demo account to try it.",
     "category": "fullstack",
-    "status": "deploying",
+    "status": "demo",
     "highlights": [
-      "Online presence per room, cleaned up when a socket disconnects",
-      "Messages in an indexed collection, so rooms never hit MongoDB’s 16 MB limit",
-      "Live STOMP-over-SockJS integration test in CI"
+      "Idempotent sends: a retried message is never stored twice",
+      "WebSocket with automatic REST fallback and reconnect",
+      "Owner/admin/member roles, invite links with expiry, audit log",
+      "One error envelope for every REST and WebSocket error"
     ],
     "stack": [
-      "Java",
-      "Spring Boot",
-      "WebSocket",
-      "STOMP",
+      "Java 17",
+      "Spring Boot 3",
+      "STOMP WebSocket",
       "MongoDB",
-      "React",
-      "Tailwind"
+      "Redis",
+      "Next.js 16",
+      "React 19",
+      "Three.js"
     ],
-    "repo": "https://github.com/razi-king/SpringProjects",
-    "featured": true
+    "repo": "https://github.com/razi-king/Chat-Application",
+    "featured": true,
+    "live": "https://chat-application-dusky-one.vercel.app/"
   },
   {
     "slug": "ecommerce-storefront",
