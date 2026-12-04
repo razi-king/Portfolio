@@ -40,7 +40,9 @@ export const categoryLabel: Record<Category, string> = {
 export const RESUME_URL = process.env.NEXT_PUBLIC_HAS_RESUME ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/resume.pdf` : ''
 
 /** The Go API, e.g. https://razi-portfolio-api.onrender.com (empty: demo uses recorded data). */
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, '')
+// The Go API on Render. NEXT_PUBLIC_API_URL overrides it (for example a local API while developing).
+const DEFAULT_API_URL = 'https://razi-portfolio-api-51jr.onrender.com'
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || DEFAULT_API_URL).replace(/\/$/, '')
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 /** Public address of the site, no trailing slash (custom domain on Vercel). */

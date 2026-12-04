@@ -22,7 +22,7 @@
       "TypeScript"
     ],
     "repo": "https://github.com/razi-king/Portfolio",
-    "live": "https://razi-king.github.io/Portfolio/",
+    "live": "https://www.raziking.com/",
     "featured": true
   },
   {
@@ -31,7 +31,7 @@
     "tagline": "Asks every airline supplier at once and returns the best fares, even when some fail",
     "description": "A Go service that fans a search out to several suppliers in parallel, merges the answers, removes duplicates and keeps the cheapest fare per flight. Slow or broken suppliers never slow down or break the whole search.",
     "category": "backend",
-    "status": "tested",
+    "status": "demo",
     "highlights": [
       "Fan-out/fan-in with goroutines, channels and per-supplier timeouts",
       "Circuit breaker per supplier and singleflight: 100 identical searches cause 1 fan-out",
@@ -45,7 +45,8 @@
       "GitHub Actions"
     ],
     "repo": "https://github.com/razi-king/flight-search-aggregator",
-    "featured": false
+    "featured": false,
+    "live": "https://razi-flight-search-51jr.onrender.com/"
   },
   {
     "slug": "booking-engine",
@@ -67,7 +68,7 @@
       "GitHub Actions"
     ],
     "repo": "https://github.com/razi-king/booking-engine",
-    "live": "https://razi-king.github.io/booking-engine/",
+    "live": "https://razi-booking-engine-51jr.onrender.com/",
     "featured": false
   },
   {
@@ -100,7 +101,7 @@
     "tagline": "One front door that routes, authenticates, rate-limits and balances load",
     "description": "A Go gateway for a set of services: it matches each request to a route, checks the caller's JWT, limits how often they may call, spreads load over healthy backends and records metrics for everything.",
     "category": "backend",
-    "status": "tested",
+    "status": "demo",
     "highlights": [
       "Route lookup in a path-segment trie: 260 ns at 1,000 routes vs 18 µs for a linear scan",
       "Distributed token bucket in Redis via an atomic Lua script",
@@ -115,7 +116,8 @@
       "Docker"
     ],
     "repo": "https://github.com/razi-king/api-gateway",
-    "featured": false
+    "featured": false,
+    "live": "https://razi-api-gateway-51jr.onrender.com/"
   },
   {
     "slug": "fare-alerts",
@@ -137,7 +139,7 @@
       "Docker"
     ],
     "repo": "https://github.com/razi-king/fare-alerts",
-    "live": "https://razi-king.github.io/fare-alerts/",
+    "live": "https://razi-fare-alerts-51jr.onrender.com/",
     "featured": false
   },
   {
@@ -161,7 +163,7 @@
       "Docker"
     ],
     "repo": "https://github.com/razi-king/url-shortener",
-    "live": "https://razi-king.github.io/url-shortener/",
+    "live": "https://razi-url-shortener-51jr.onrender.com/",
     "featured": false
   },
   {
