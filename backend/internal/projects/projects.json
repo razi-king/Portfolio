@@ -77,7 +77,7 @@
     "tagline": "Three services joined by gRPC and Kafka, deployed to Kubernetes in CI",
     "description": "A flight booking system split into booking, inventory and notification services, built around the hard parts: calls that fail, events that get lost or duplicated, and requests you need to follow across processes.",
     "category": "backend",
-    "status": "tested",
+    "status": "demo",
     "highlights": [
       "Saga with compensation and a transactional outbox to Kafka",
       "Idempotent gRPC calls with retries and deadlines",
@@ -87,13 +87,14 @@
     "stack": [
       "Go",
       "gRPC",
-      "Kafka",
+      "Kafka (Aiven)",
       "Kubernetes",
       "Jaeger",
       "Docker"
     ],
     "repo": "https://github.com/razi-king/go-microservices",
-    "featured": false
+    "featured": false,
+    "live": "https://razi-go-microservices-51jr.onrender.com/"
   },
   {
     "slug": "api-gateway",
