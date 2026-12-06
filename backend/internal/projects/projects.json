@@ -267,20 +267,26 @@
   },
   {
     "slug": "smart-vendor",
-    "title": "Smart Vendor",
-    "tagline": "Multi-tenant SaaS for multi-outlet retailers",
-    "description": "Admin, Vendor and User portals with role-based access control and tenant data isolation. Inventory, order processing and vendor analytics modules are being built.",
+    "title": "Smart Vendor (VendorHub)",
+    "tagline": "Multi-vendor marketplace with Admin, Vendor and Customer portals",
+    "description": "Customers browse every vendor's products, fill a cart and check out; the order splits into one order per vendor. Vendors manage only their own catalogue and orders, and admins see the whole marketplace. Try it with the demo accounts on the login page (the free server can take a minute to wake up).",
     "category": "fullstack",
-    "status": "in-progress",
+    "status": "demo",
     "highlights": [
-      "Role-based access: Admin / Vendor / User",
-      "Tenant data isolation"
+      "JWT auth with role checks on every endpoint; vendors can't see each other's data",
+      "Checkout locks product rows in id order so concurrent buyers never oversell or deadlock",
+      "Order status changes follow a state machine; cancelling restocks the items",
+      "Sales analytics per role: revenue over time and top products in SQL"
     ],
     "stack": [
       "Spring Boot",
+      "Java 21",
       "PostgreSQL",
-      "React"
+      "Spring Security",
+      "React",
+      "TypeScript"
     ],
-    "featured": false
+    "featured": false,
+    "live": "https://razi-vendorhub-51jr.onrender.com/"
   }
 ]
