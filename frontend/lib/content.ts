@@ -225,3 +225,20 @@ export const toolkit: { group: string; items: { name: string; prod?: boolean }[]
     ],
   },
 ]
+
+/**
+ * Free Render services sleep after 15 idle minutes and take ~1 minute to wake.
+ * The home page pings these once per visit, in the background, so a project is
+ * awake by the time a visitor clicks it. Visits only: pinging them around the
+ * clock would use up Render's shared 750 free hours a month in a few days.
+ */
+export const WAKE_URLS = [
+  'https://razi-flight-search-51jr.onrender.com/healthz',
+  'https://razi-booking-engine-51jr.onrender.com/healthz',
+  'https://razi-api-gateway-51jr.onrender.com/healthz',
+  'https://razi-fare-alerts-51jr.onrender.com/healthz',
+  'https://razi-url-shortener-51jr.onrender.com/healthz',
+  'https://razi-go-microservices-51jr.onrender.com/healthz',
+  'https://razi-expense-api-51jr.onrender.com/healthz',
+  'https://razi-vendorhub-api-51jr.onrender.com/healthz',
+]

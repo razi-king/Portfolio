@@ -1,0 +1,59 @@
+# Once a day: wake every live demo, check it answers, and send one booking through
+# Go Microservices so its Aiven free Kafka sees real traffic (Aiven powers off free
+# services that sit unused). A failed run emails the repo owner, so this doubles as
+# a daily "is everything still up?" check.
+#
+# Deliberately daily, not every 10 minutes: Render's 750 free hours a month are
+# shared by all services, and keeping nine awake 24/7 would use them up in days.
+name: Keep demos alive
+
+on:
+  schedule:
+    - cron: "47 2 * * *"   # 08:17 IST
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wake every service
+        run: |
+          urls="
+          https://razi-portfolio-api-51jr.onrender.com/healthz
+          https://razi-flight-search-51jr.onrender.com/healthz
+          https://razi-booking-engine-51jr.onrender.com/healthz
+          https://razi-api-gateway-51jr.onrender.com/healthz
+          https://razi-fare-alerts-51jr.onrender.com/healthz
+          https://razi-url-shortener-51jr.onrender.com/healthz
+          https://razi-go-microservices-51jr.onrender.com/healthz
+          https://razi-expense-api-51jr.onrender.com/healthz
+          https://razi-vendorhub-api-51jr.onrender.com/healthz
+          https://razi-vendorhub-51jr.onrender.com/
+          "
+          # Fire all wake-ups at once, then wait for each (Spring Boot can take ~2 min).
+          for u in $urls; do curl -s -o /dev/null --max-time 5 "$u" & done; wait
+          failed=0
+          for u in $urls; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 8 --retry-delay 15 --retry-all-errors --max-time 60 "$u" || true)
+            echo "$code  $u"
+            [ "$code" = "200" ] || failed=1
+          done
+          exit $failed
+
+      - name: Send one booking through Kafka
+        run: |
+          base=https://razi-go-microservices-51jr.onrender.com
+          before=$(curl -sf "$base/notifications/metrics" | jq .processed)
+          id=$(curl -sf -X POST "$base/api/v1/bookings" -H 'Content-Type: application/json' \
+            -d '{"flightId":"6E-2031","seats":1,"email":"keepalive@raziking.com"}' | jq -r .id)
+          echo "booking $id"
+          # give the seat back afterwards so daily runs don't drain the demo flight
+          trap 'curl -s -o /dev/null -X POST "$base/api/v1/bookings/$id/cancel"' EXIT
+          for i in $(seq 1 12); do
+            sleep 5
+            after=$(curl -sf "$base/notifications/metrics" | jq .processed)
+            if [ "$after" -gt "$before" ]; then echo "Kafka OK: processed $before -> $after"; exit 0; fi
+          done
+          echo "::error::the booking event never reached the notification service; is the Aiven Kafka service powered on?"
+          exit 1
