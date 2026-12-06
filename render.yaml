@@ -110,6 +110,28 @@ services:
         value: all
 
   - type: web
+    name: razi-go-microservices
+    repo: https://github.com/razi-king/go-microservices
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile.allinone
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      # Aiven free Kafka over SASL/SCRAM + TLS. Set in the Render dashboard, never in git.
+      - key: KAFKA_BROKERS             # <host>:<sasl port>
+        sync: false
+      - key: KAFKA_SASL_USERNAME
+        sync: false
+      - key: KAFKA_SASL_PASSWORD
+        sync: false
+      - key: KAFKA_CA_CERT             # PEM text of the service's CA certificate
+        sync: false
+      - key: KAFKA_SASL_MECHANISM
+        value: SCRAM-SHA-256
+
+  - type: web
     name: razi-expense-api
     repo: https://github.com/razi-king/expense-tracker
     runtime: docker
