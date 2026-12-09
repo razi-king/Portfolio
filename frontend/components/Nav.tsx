@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import ThemeToggle from './ThemeToggle'
 
 const LINKS = [
   { id: 'impact', label: 'Why me', n: '01' },
@@ -70,6 +71,7 @@ export default function Nav() {
             Contact
           </a>
         </nav>
+        <ThemeToggle />
         <button
           className="nav-toggle"
           aria-expanded={open}

@@ -8,6 +8,7 @@ import '@fontsource/jetbrains-mono/latin-400.css'
 import '@fontsource/jetbrains-mono/latin-600.css'
 import './globals.css'
 import { SITE_URL } from '@/lib/content'
+import { THEME_BOOT } from '@/lib/theme'
 
 const SITE = `${SITE_URL}/`
 
@@ -31,7 +32,10 @@ export const viewport: Viewport = { themeColor: '#05060F' }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+      </head>
       <body>{children}</body>
     </html>
   )

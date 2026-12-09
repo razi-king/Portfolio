@@ -975,3 +975,137 @@ body:has(.cv-page) { background: #e9ebf3; color: #14162b; }
   .cv { box-shadow: none; padding: 0; max-width: none; font-size: 10.5pt; }
   .cv a { color: inherit; text-decoration: none; }
 }
+
+/* ================================================================ theme toggle */
+.theme-toggle {
+  position: relative; z-index: 2;
+  display: inline-flex; align-items: center; gap: .4rem; margin-left: auto;
+  padding: .45rem .8rem; border-radius: var(--pill); cursor: pointer;
+  font: 600 var(--s-2) var(--mono); letter-spacing: .04em; color: var(--text);
+  background: rgba(94, 240, 255, .06); border: 1px solid var(--line);
+  transition: border-color .2s, background-color .2s;
+}
+.theme-toggle:hover { border-color: var(--cyan); background: rgba(94, 240, 255, .12); }
+.theme-toggle svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .theme-toggle { margin-right: .4rem; } }
+
+/* ================================================================ Classic theme
+   Same page, read like a boarding pass: cool white paper, navy ink, one airline-teal
+   accent. No 3D, no glow, no neon; a calm sans for headings. */
+html[data-theme='classic'] {
+  color-scheme: light;
+  --bg: #f5f7fa;
+  --bg-2: #ffffff;
+  --cyan: #0b6a8a;          /* the accent: links, buttons, focus */
+  --cyan-dim: rgba(11, 106, 138, .6);
+  --violet: #4a4fa8;
+  --magenta: #a32a6e;
+  --gold: #946200;
+  --text: #121a2b;
+  --text-dim: #566077;
+  --panel: #ffffff;
+  --panel-solid: #ffffff;
+  --line: rgba(18, 26, 43, .11);
+  --line-2: rgba(18, 26, 43, .18);
+  --ok: #157a55;
+  --display: 'Instrument Sans', system-ui, sans-serif;
+}
+html[data-theme='classic'] body { background: var(--bg); }
+html[data-theme='classic'] .backdrop,
+html[data-theme='classic'] .veil,
+html[data-theme='classic'] .hud::after { display: none; }
+html[data-theme='classic'] ::selection { color: #fff; }
+
+/* nav */
+html[data-theme='classic'] .nav-scrolled .nav-bar::before { background: rgba(255, 255, 255, .92); }
+html[data-theme='classic'] .nav-scrolled .nav-bar { box-shadow: 0 6px 24px -14px rgba(18, 26, 43, .35); }
+html[data-theme='classic'] .brand-mark { background: #fff4da; border-color: rgba(148, 98, 0, .35); box-shadow: none; }
+html[data-theme='classic'] .nav-links a:hover,
+html[data-theme='classic'] .nav-links a[aria-current='true'] { background: rgba(11, 106, 138, .08); }
+html[data-theme='classic'] .nav-links .nav-cta { color: #fff; }
+html[data-theme='classic'] .nav-links .nav-cta .nav-n { color: rgba(255, 255, 255, .7); }
+html[data-theme='classic'] .nav-links .nav-cta:hover { color: #fff; background: #095570; }
+html[data-theme='classic'] .theme-toggle { background: #fff; }
+@media (max-width: 760px) {
+  html[data-theme='classic'] .nav-links { background: rgba(245, 247, 250, .98); }
+  html[data-theme='classic'] .nav-links::before { display: none; }
+}
+
+/* hero: plain ink, no gradient text, no room held for the globe */
+html[data-theme='classic'] .hero { min-height: auto; padding-top: 8.5rem; padding-bottom: 3rem; }
+html[data-theme='classic'] .hero > * { max-width: 46rem; }
+html[data-theme='classic'] .hero-kicker { background: #fff; }
+html[data-theme='classic'] .pulse-dot { box-shadow: none; }
+html[data-theme='classic'] .hero-title {
+  font-weight: 700; letter-spacing: -.03em; font-size: clamp(3rem, 9vw, 6rem);
+  background: none; color: var(--text); filter: none;
+}
+html[data-theme='classic'] .hero-title .line { display: inline; }
+html[data-theme='classic'] .hero-title .line + .line { padding-left: .25em; color: var(--cyan); }
+html[data-theme='classic'] .hero-lede { color: #2c3549; }
+html[data-theme='classic'] .stat { box-shadow: 0 1px 2px rgba(18, 26, 43, .06); }
+html[data-theme='classic'] .stat dd { background: none; color: var(--text); -webkit-text-fill-color: currentColor; }
+html[data-theme='classic'] .route-chip { background: #fff; }
+
+/* buttons */
+html[data-theme='classic'] .btn-primary { color: #fff; background: var(--cyan); box-shadow: none; }
+html[data-theme='classic'] .btn-primary:hover { background: #095570; box-shadow: none; }
+html[data-theme='classic'] .btn-ghost { background: #fff; border-color: var(--line-2); }
+html[data-theme='classic'] .btn-ghost:hover { background: #fff; border-color: var(--cyan); }
+
+/* cards and panels: white with a hairline and a soft lift instead of glow */
+html[data-theme='classic'] .marquee { background: #fff; }
+html[data-theme='classic'] .strength,
+html[data-theme='classic'] .project,
+html[data-theme='classic'] .board,
+html[data-theme='classic'] .trip-video,
+html[data-theme='classic'] .toolkit { box-shadow: 0 1px 3px rgba(18, 26, 43, .06); }
+html[data-theme='classic'] .strength:hover,
+html[data-theme='classic'] .project:hover { border-color: rgba(11, 106, 138, .4); box-shadow: 0 10px 28px -16px rgba(18, 26, 43, .35); }
+html[data-theme='classic'] .strength-ico { background: rgba(11, 106, 138, .08); border-color: rgba(11, 106, 138, .25); box-shadow: none; }
+html[data-theme='classic'] .spot::before { display: none; }
+html[data-theme='classic'] .projects:not(.filtered) .project-featured:first-child { background: linear-gradient(120deg, #e8f3f7, #fff 55%); border-color: rgba(11, 106, 138, .35); }
+html[data-theme='classic'] .board-work,
+html[data-theme='classic'] .project-highlights,
+html[data-theme='classic'] .field label { color: #2c3549; }
+html[data-theme='classic'] .board-head { background: #eef2f6; }
+html[data-theme='classic'] .status-in-progress { color: var(--violet); }
+html[data-theme='classic'] .stack li { color: #2f3a8a; background: rgba(74, 79, 168, .08); border-color: rgba(74, 79, 168, .2); }
+
+/* intro video frame */
+html[data-theme='classic'] .iv-frame { box-shadow: 0 20px 50px -24px rgba(18, 26, 43, .45); border-color: var(--line-2); }
+html[data-theme='classic'] .iv-btn { background: var(--cyan); box-shadow: 0 0 0 8px rgba(11, 106, 138, .15); }
+
+/* timeline */
+html[data-theme='classic'] .timeline::before { background: linear-gradient(var(--cyan), var(--line-2) 60%, transparent); box-shadow: none; }
+html[data-theme='classic'] .tl-item::before { background: #fff; box-shadow: none; }
+html[data-theme='classic'] .stack li.prod,
+html[data-theme='classic'] .chip-prod { background: rgba(11, 106, 138, .08); border-color: rgba(11, 106, 138, .35); color: #08546e; box-shadow: none; }
+
+/* architecture sketch */
+html[data-theme='classic'] .arch-box rect { fill: #ffffff; }
+html[data-theme='classic'] .arch-cyan rect { stroke: rgba(11, 106, 138, .6); }
+html[data-theme='classic'] .arch-violet rect { stroke: rgba(74, 79, 168, .6); }
+html[data-theme='classic'] .arch-gold rect { stroke: rgba(148, 98, 0, .55); }
+html[data-theme='classic'] .arch-line { stroke: rgba(86, 96, 119, .45); }
+
+/* live fare demo and contact form */
+html[data-theme='classic'] .field input,
+html[data-theme='classic'] .field textarea,
+html[data-theme='classic'] .demo-field select,
+html[data-theme='classic'] .demo-field input { background-color: #fff; }
+html[data-theme='classic'] .field input:focus,
+html[data-theme='classic'] .field textarea:focus { background: #fff; box-shadow: 0 0 0 3px rgba(11, 106, 138, .15); }
+html[data-theme='classic'] .field input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #fff inset; -webkit-text-fill-color: var(--text); }
+html[data-theme='classic'] .demo-field select option,
+html[data-theme='classic'] .demo-field select optgroup { background-color: #fff; color: var(--text); }
+html[data-theme='classic'] .demo-field select option:checked { background-color: #dceef4; color: var(--text); }
+html[data-theme='classic'] .offer,
+html[data-theme='classic'] .trace { background: #fff; }
+html[data-theme='classic'] .trace-bar { background: #e7ebf1; }
+html[data-theme='classic'] .reval-cached { color: #fff; background: var(--violet); }
+html[data-theme='classic'] .field-error,
+html[data-theme='classic'] .form-status.error,
+html[data-theme='classic'] .demo-error,
+html[data-theme='classic'] .reval-error { color: #b3261e; }
+html[data-theme='classic'] .demo-code { background: #0f1726; border-color: #0f1726; }
