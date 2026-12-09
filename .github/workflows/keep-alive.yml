@@ -1,4 +1,4 @@
-# Once a day: wake every live demo, check it answers, and send one booking through
+# Once a day: wake every live demo (and the CricKhel beta), check it answers, and send one booking through
 # Go Microservices so its Aiven free Kafka sees real traffic (Aiven powers off free
 # services that sit unused). A failed run emails the repo owner, so this doubles as
 # a daily "is everything still up?" check.
@@ -30,6 +30,9 @@ jobs:
           https://razi-expense-api-51jr.onrender.com/healthz
           https://razi-vendorhub-api-51jr.onrender.com/healthz
           https://razi-vendorhub-51jr.onrender.com/
+          https://crrickhel-api.onrender.com/health
+          https://crrickhel-frontend.vercel.app/
+          https://crrickhel-frontend.vercel.app/api/public/live
           "
           # Fire all wake-ups at once, then wait for each (Spring Boot can take ~2 min).
           for u in $urls; do curl -s -o /dev/null --max-time 5 "$u" & done; wait
