@@ -40,7 +40,7 @@ function Wire({ x1, y1, x2, y2, label, lx, ly, down, tone = 'cyan' }: { x1: numb
 const PLUGINS = [
   { name: 'TripJack · Akasa Air', sub: 'flight suppliers, search → ticket' },
   { name: 'Discover Saudi', sub: 'airline, built end to end' },
-  { name: 'IndiGo · flydubai · NDC', sub: '+ 7 more airlines, prod support' },
+  { name: 'Amadeus · Amadeus NDC', sub: 'command builder, YTH & senior fares' },
   { name: 'Amadeus · Transferz', sub: 'transfer suppliers' },
 ]
 
@@ -58,7 +58,7 @@ export default function Architecture() {
           <desc id="arch-d">
             Clients call a Go API with JWT auth and middleware. A booking service fans searches out in parallel with safeGo()
             to a supplier layer, which checks each supplier&apos;s capabilities before calling the flight plugins (TripJack,
-            Discover Saudi, Akasa Air, IndiGo, flydubai, Ethiopian NDC and more) and the transfer plugins (Amadeus, Transferz). Redis caches supplier tokens, PostgreSQL stores
+            Discover Saudi, Akasa Air, Amadeus, Amadeus NDC, IndiGo, flydubai, Ethiopian NDC and more) and the transfer plugins (Amadeus, Transferz). Redis caches supplier tokens, PostgreSQL stores
             bookings and fare breakups, and MongoDB or Azure Blob keep search snapshots for suppliers without a revalidation
             API.
           </desc>

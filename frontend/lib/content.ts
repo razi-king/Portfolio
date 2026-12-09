@@ -58,7 +58,7 @@ export const EXPERIENCE_YEARS = (Math.floor((careerMonths / 12) * 10) / 10).toFi
 
 export const stats = [
   { value: `${EXPERIENCE_YEARS}+`, unit: 'years', label: 'professional experience, Go + Spring Boot' },
-  { value: '14', unit: 'suppliers', label: 'flight & transfer APIs built or supported' },
+  { value: '16', unit: 'suppliers', label: 'flight & transfer APIs built or supported' },
   { value: 'O(n+m)', unit: '', label: 'matching, down from O(n×m)' },
   { value: '9.3', unit: '/ 10', label: 'B.Sc. IT CGPA' },
 ]
@@ -68,14 +68,14 @@ export const strengths = [
   {
     icon: 'plug',
     title: 'Supplier integrations, end to end',
-    text: 'I integrated TripJack into a live flight booking engine, from search to ticketing, built the Discover Saudi airline integration from start to finish, and took Akasa Air through QA to sign-off. On transfers, the Amadeus service I helped build is in production and I added Transferz.',
-    tags: ['TripJack', 'Discover Saudi', 'Amadeus', 'Transferz'],
+    text: 'I integrated TripJack into a live flight booking engine, from search to ticketing, built the Discover Saudi airline integration from start to finish, and took Akasa Air through QA to sign-off. I’m now adding youth (YTH) and senior fares to Amadeus. On transfers, the Amadeus service I helped build is in production and I added Transferz.',
+    tags: ['TripJack', 'Discover Saudi', 'Amadeus NDC', 'Transferz'],
   },
   {
     icon: 'bug',
     title: 'Production debugging',
-    text: 'Bookings were keeping a stale fare after a price change; I traced it through app logic, a SQL query and a SQL function and fixed the root cause. I also fix production exceptions across IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights.',
-    tags: ['Prod exceptions', 'PostgreSQL', 'Root cause'],
+    text: 'I’m the developer assigned to flight production bugs, fixing live exceptions across IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights. One example: a stale fare after a price change, traced through app logic, a SQL query and a SQL function.',
+    tags: ['Flight prod support', 'PostgreSQL', 'Root cause'],
   },
   {
     icon: 'bolt',
@@ -130,10 +130,16 @@ export const board: { carrier: string; work: string; stack: string; status: Stat
     status: 'live',
   },
   {
-    carrier: 'Production fixes, 6 airlines',
-    work: 'Traced and fixed production exceptions in IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights, including the TravelSwitch price-change flow, so a fare that changes at booking time is handled instead of failing the booking.',
+    carrier: 'Flight production support',
+    work: 'Assigned to fix production bugs across the flight integrations. Traced and fixed live exceptions in IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights, including the TravelSwitch price-change flow, so a fare that changes at booking time is handled instead of failing the booking.',
     stack: 'Go, NDC, SQL',
     status: 'live',
+  },
+  {
+    carrier: 'Amadeus & Amadeus NDC',
+    work: 'Worked on the command builder for both Amadeus flight APIs, which turns a booking request into the supplier’s commands. Now building the youth (YTH) and senior fare flow, so passengers of those types get their own fares end to end.',
+    stack: 'Go, Amadeus, NDC',
+    status: 'in-progress',
   },
   {
     carrier: 'Amadeus Transfer Quick Connect',
@@ -178,7 +184,7 @@ export const timeline = [
     when: 'Jan 2026 – now',
     role: 'Backend Developer',
     org: 'Infohybrid',
-    text: 'Go services for a live flight and transfer booking engine. Flights: TripJack, Discover Saudi (built end to end), Akasa Air, FlyArystan, SalamAir and ASL Airlines, plus production fixes for IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights. Transfers: Amadeus (live) and Transferz. Also pricing and commission logic and Redis caching.',
+    text: 'Go services for a live flight and transfer booking engine. Flights: TripJack, Discover Saudi (built end to end), Akasa Air, FlyArystan, SalamAir and ASL Airlines; Amadeus and Amadeus NDC command builder, now the youth (YTH) and senior fare flow; and the assigned owner of flight production bugs (IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch, NuFlights). Transfers: Amadeus (live) and Transferz. Also pricing and commission logic and Redis caching.',
     tags: ['Go', 'PostgreSQL', 'Redis', 'MongoDB', 'Azure Blob'],
   },
   {

@@ -50,10 +50,11 @@ export default function Recruiter() {
             Backend engineer with <strong>{EXPERIENCE_YEARS}+ years of professional experience</strong>: production Go at
             Infohybrid, a travel-technology company, since Jan 2026, after an 11-month full-stack internship in Java and Spring
             Boot. I integrated <strong>TripJack</strong> into a live flight booking engine, built the{' '}
-            <strong>Discover Saudi</strong> airline integration end to end, took <strong>Akasa Air</strong> to QA sign-off and
-            fix production exceptions across IndiGo, flydubai, Ethiopian NDC and more. On transfers, the{' '}
-            <strong>Amadeus</strong> service I helped build is live and I added <strong>Transferz</strong>. Strong in Go
-            concurrency, PostgreSQL debugging, caching and supplier API design.
+            <strong>Discover Saudi</strong> airline integration end to end and took <strong>Akasa Air</strong> to QA sign-off.
+            I&apos;m the assigned developer for flight production bugs, worked on the <strong>Amadeus</strong> and{' '}
+            <strong>Amadeus NDC</strong> command builder, and am building their youth and senior fare flow. On transfers, the
+            Amadeus service I helped build is live and I added <strong>Transferz</strong>. Strong in Go concurrency, PostgreSQL
+            debugging, caching and supplier API design.
           </p>
           <dl className="cv-stats">
             {stats.map((s) => (
