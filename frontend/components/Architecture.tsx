@@ -38,10 +38,10 @@ function Wire({ x1, y1, x2, y2, label, lx, ly, down, tone = 'cyan' }: { x1: numb
 }
 
 const PLUGINS = [
-  { name: 'TripJack', sub: 'search → ticket, live' },
-  { name: 'Akasa Air', sub: 'cleared by QA for release' },
-  { name: 'FlyArystan · SalamAir', sub: '+ ASL Airlines, maintained' },
-  { name: 'Amadeus Transfers', sub: 'transfer booking service' },
+  { name: 'TripJack · Akasa Air', sub: 'flight suppliers, search → ticket' },
+  { name: 'IndiGo · flydubai · NDC', sub: '+ 7 more airlines, prod support' },
+  { name: 'Amadeus · Transferz', sub: 'transfer suppliers, live' },
+  { name: 'Discover Saudi', sub: 'built end to end' },
 ]
 
 export default function Architecture() {
@@ -57,8 +57,8 @@ export default function Architecture() {
           <title id="arch-t">Booking engine architecture</title>
           <desc id="arch-d">
             Clients call a Go API with JWT auth and middleware. A booking service fans searches out in parallel with safeGo()
-            to a supplier layer, which checks each supplier&apos;s capabilities before calling the TripJack, Akasa Air,
-            FlyArystan, SalamAir, ASL Airlines and Amadeus Transfers plugins. Redis caches supplier tokens, PostgreSQL stores
+            to a supplier layer, which checks each supplier&apos;s capabilities before calling the flight plugins (TripJack,
+            Akasa Air, IndiGo, flydubai, Ethiopian NDC and more) and the transfer plugins (Amadeus, Transferz, Discover Saudi). Redis caches supplier tokens, PostgreSQL stores
             bookings and fare breakups, and MongoDB or Azure Blob keep search snapshots for suppliers without a revalidation
             API.
           </desc>

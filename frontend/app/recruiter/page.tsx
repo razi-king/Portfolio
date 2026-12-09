@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { BASE_PATH, board, projects, RESUME_URL, SITE_URL, stats, strengths, timeline, toolkit } from '@/lib/content'
+import { BASE_PATH, board, EXPERIENCE_YEARS, projects, RESUME_URL, SITE_URL, stats, strengths, timeline, toolkit } from '@/lib/content'
 import PrintButton from '@/components/PrintButton'
 
 export const metadata: Metadata = {
@@ -47,11 +47,13 @@ export default function Recruiter() {
 
         <section className="cv-summary">
           <p>
-            Backend engineer with <strong>10+ months of production Go</strong> at Infohybrid, a travel-technology company, plus
-            an 11-month full-stack internship in Java and Spring Boot. I integrated the <strong>TripJack</strong> flight supplier
-            into a live booking engine, took the <strong>Akasa Air</strong> integration to QA sign-off, support three inherited
-            airline integrations, and helped build a transfer booking platform on <strong>Amadeus</strong>. Strong in Go
-            concurrency, PostgreSQL debugging, caching and supplier API design.
+            Backend engineer with <strong>{EXPERIENCE_YEARS}+ years of professional experience</strong>: production Go at Infohybrid, a
+            travel-technology company, since Jan 2026, after an 11-month full-stack internship in Java and Spring Boot. I
+            integrated <strong>TripJack</strong> into a live flight booking engine, took <strong>Akasa Air</strong> to QA
+            sign-off and fix production exceptions across IndiGo, flydubai, Ethiopian NDC and more. On transfers, the{' '}
+            <strong>Amadeus</strong> service I helped build is live, I added <strong>Transferz</strong>, and I built the{' '}
+            <strong>Discover Saudi</strong> integration end to end. Strong in Go concurrency, PostgreSQL debugging, caching
+            and supplier API design.
           </p>
           <dl className="cv-stats">
             {stats.map((s) => (

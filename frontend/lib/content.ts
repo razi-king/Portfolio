@@ -1,6 +1,6 @@
 import projectsJson from './projects.json'
 
-export type Status = 'live' | 'cleared' | 'awaiting' | 'deploying' | 'in-progress' | 'demo' | 'tested'
+export type Status = 'live' | 'integrated' | 'cleared' | 'awaiting' | 'deploying' | 'in-progress' | 'demo' | 'tested'
 export type Category = 'fullstack' | 'frontend' | 'backend'
 
 export interface Project {
@@ -22,6 +22,7 @@ export const projects = projectsJson as Project[]
 
 export const statusLabel: Record<Status, string> = {
   live: 'In production',
+  integrated: 'Integrated',
   cleared: 'Cleared by QA',
   awaiting: 'Awaiting supplier',
   deploying: 'Deploying soon',
@@ -49,9 +50,15 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://razi-king.github.io/Portfolio'
 
 /** Headline numbers in the hero. Every one is backed by something on the page below. */
+/** First day of paid engineering work (ITDaksh internship), then Infohybrid from Jan 2026. */
+const CAREER_START = new Date('2025-02-01T00:00:00Z')
+const careerMonths = Math.max(0, Math.floor((Date.now() - CAREER_START.getTime()) / (30.44 * 24 * 3600 * 1000)))
+/** Years to one decimal, rounded down, so "1.8+ years" never overstates. */
+export const EXPERIENCE_YEARS = (Math.floor((careerMonths / 12) * 10) / 10).toFixed(1)
+
 export const stats = [
-  { value: '10+', unit: 'months', label: 'shipping production Go' },
-  { value: '6', unit: 'integrations', label: 'airline & supplier APIs' },
+  { value: `${EXPERIENCE_YEARS}+`, unit: 'years', label: 'professional experience, Go + Spring Boot' },
+  { value: '14', unit: 'suppliers', label: 'flight & transfer APIs built or supported' },
   { value: 'O(n+m)', unit: '', label: 'matching, down from O(n×m)' },
   { value: '9.3', unit: '/ 10', label: 'B.Sc. IT CGPA' },
 ]
@@ -61,14 +68,14 @@ export const strengths = [
   {
     icon: 'plug',
     title: 'Supplier integrations, end to end',
-    text: 'I integrated TripJack into a live booking engine: search, branded fares, price validation, ancillaries, hold-then-confirm and ticketing. I also took Akasa Air through QA to production sign-off.',
-    tags: ['TripJack', 'Akasa Air', 'Amadeus'],
+    text: 'I integrated TripJack into a live flight booking engine, from search to ticketing, and took Akasa Air through QA to sign-off. On transfers, the Amadeus service I helped build is in production, I added Transferz, and I built the Discover Saudi integration from start to finish.',
+    tags: ['TripJack', 'Amadeus', 'Transferz', 'Discover Saudi'],
   },
   {
     icon: 'bug',
     title: 'Production debugging',
-    text: 'Bookings were keeping a stale fare after a price change. I traced it through the application logic, a faulty SQL query and an SQL function, then fixed the root cause rather than the symptom.',
-    tags: ['PostgreSQL', 'SQL functions', 'Root cause'],
+    text: 'Bookings were keeping a stale fare after a price change; I traced it through app logic, a SQL query and a SQL function and fixed the root cause. I also fix production exceptions across IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights.',
+    tags: ['Prod exceptions', 'PostgreSQL', 'Root cause'],
   },
   {
     icon: 'bolt',
@@ -117,10 +124,28 @@ export const board: { carrier: string; work: string; stack: string; status: Stat
     status: 'live',
   },
   {
+    carrier: 'Production fixes, 6 airlines',
+    work: 'Traced and fixed production exceptions in IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights, including the TravelSwitch price-change flow, so a fare that changes at booking time is handled instead of failing the booking.',
+    stack: 'Go, NDC, SQL',
+    status: 'live',
+  },
+  {
     carrier: 'Amadeus Transfer Quick Connect',
-    work: 'Helped build a transfer booking service from scratch: search, revalidation, pre-booking, add-ons and confirmation, plus booking management APIs, commission rules and normalized PostgreSQL tables. Validated in the supplier test environment.',
+    work: 'Helped build a transfer booking service from scratch: search, revalidation, pre-booking, add-ons and confirmation, plus booking management APIs, commission rules and normalized PostgreSQL tables. Now live in production.',
     stack: 'Go, PostgreSQL, Logrus',
-    status: 'awaiting',
+    status: 'live',
+  },
+  {
+    carrier: 'Transferz',
+    work: 'Integrated Transferz as a transfer supplier in the same booking engine, so customers get its vehicles and prices alongside Amadeus through one flow.',
+    stack: 'Go, PostgreSQL',
+    status: 'integrated',
+  },
+  {
+    carrier: 'Discover Saudi',
+    work: 'Built a new supplier integration from start to end on my own: from reading the supplier’s API to a working search-to-booking flow in the engine.',
+    stack: 'Go, PostgreSQL',
+    status: 'integrated',
   },
   {
     carrier: 'Fare integrity',
@@ -153,7 +178,7 @@ export const timeline = [
     when: 'Jan 2026 – now',
     role: 'Backend Developer',
     org: 'Infohybrid',
-    text: 'Go services for a live flight and transfer booking engine: supplier integrations (TripJack, Akasa Air, FlyArystan, SalamAir, ASL Airlines, Amadeus Transfers), pricing and commission logic, Redis caching, and production support.',
+    text: 'Go services for a live flight and transfer booking engine. Flights: TripJack, Akasa Air, FlyArystan, SalamAir and ASL Airlines, plus production fixes for IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights. Transfers: Amadeus (live), Transferz and Discover Saudi (built end to end). Also pricing and commission logic and Redis caching.',
     tags: ['Go', 'PostgreSQL', 'Redis', 'MongoDB', 'Azure Blob'],
   },
   {

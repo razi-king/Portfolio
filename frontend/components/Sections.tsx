@@ -33,7 +33,7 @@ export function Hero() {
         Backend engineer <span>(Go)</span> · Travel tech
       </p>
       <p className="hero-lede">
-        I build the Go services that sell airline seats. Supplier integrations, booking flows and pricing logic, running in
+        I build the Go services that sell airline seats and airport transfers. Supplier integrations, booking flows and pricing logic, running in
         production at <strong>Infohybrid</strong> from first search to issued ticket.
       </p>
       <div className="hero-actions">

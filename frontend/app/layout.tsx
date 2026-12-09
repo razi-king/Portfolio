@@ -15,10 +15,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: 'Razi Ahmed (Razi King) · Backend Engineer, Go · Travel Tech',
   description:
-    'Razi Ahmed, backend engineer in Go at Infohybrid. Integrated TripJack and Akasa Air into a live flight booking engine, supports FlyArystan, SalamAir and ASL Airlines, and builds with PostgreSQL, Redis and goroutines. Open to Go backend roles.',
+    'Razi Ahmed, backend engineer in Go at Infohybrid. Builds flight and transfer supplier integrations (TripJack, Akasa Air, Amadeus, Transferz, Discover Saudi) for a live booking engine, with PostgreSQL, Redis and goroutines. Open to Go backend roles.',
   openGraph: {
     title: 'Razi Ahmed, Backend Engineer (Go)',
-    description: 'I build the Go services that sell airline seats: supplier integrations, booking flows and pricing logic in production. Open to Go backend roles.',
+    description: 'I build the Go services that sell airline seats and airport transfers: supplier integrations, booking flows and pricing logic in production. Open to Go backend roles.',
     url: SITE,
     type: 'website',
   },
