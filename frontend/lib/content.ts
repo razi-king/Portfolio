@@ -68,8 +68,8 @@ export const strengths = [
   {
     icon: 'plug',
     title: 'Supplier integrations, end to end',
-    text: 'I integrated TripJack into a live flight booking engine, from search to ticketing, and took Akasa Air through QA to sign-off. On transfers, the Amadeus service I helped build is in production, I added Transferz, and I built the Discover Saudi integration from start to finish.',
-    tags: ['TripJack', 'Amadeus', 'Transferz', 'Discover Saudi'],
+    text: 'I integrated TripJack into a live flight booking engine, from search to ticketing, built the Discover Saudi airline integration from start to finish, and took Akasa Air through QA to sign-off. On transfers, the Amadeus service I helped build is in production and I added Transferz.',
+    tags: ['TripJack', 'Discover Saudi', 'Amadeus', 'Transferz'],
   },
   {
     icon: 'bug',
@@ -118,6 +118,12 @@ export const board: { carrier: string; work: string; stack: string; status: Stat
     status: 'cleared',
   },
   {
+    carrier: 'Discover Saudi',
+    work: 'Built a new airline integration from start to end on my own: from reading the airline’s API to a working search-to-booking flow in the flight engine.',
+    stack: 'Go, PostgreSQL',
+    status: 'integrated',
+  },
+  {
     carrier: 'FlyArystan, SalamAir, ASL Airlines',
     work: 'Took over maintenance and production support of three airline integrations after the original developer left. I fix request/response mapping, booking-flow, SQL and business-logic defects.',
     stack: 'Go, SQL',
@@ -138,12 +144,6 @@ export const board: { carrier: string; work: string; stack: string; status: Stat
   {
     carrier: 'Transferz',
     work: 'Integrated Transferz as a transfer supplier in the same booking engine, so customers get its vehicles and prices alongside Amadeus through one flow.',
-    stack: 'Go, PostgreSQL',
-    status: 'integrated',
-  },
-  {
-    carrier: 'Discover Saudi',
-    work: 'Built a new supplier integration from start to end on my own: from reading the supplier’s API to a working search-to-booking flow in the engine.',
     stack: 'Go, PostgreSQL',
     status: 'integrated',
   },
@@ -178,7 +178,7 @@ export const timeline = [
     when: 'Jan 2026 – now',
     role: 'Backend Developer',
     org: 'Infohybrid',
-    text: 'Go services for a live flight and transfer booking engine. Flights: TripJack, Akasa Air, FlyArystan, SalamAir and ASL Airlines, plus production fixes for IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights. Transfers: Amadeus (live), Transferz and Discover Saudi (built end to end). Also pricing and commission logic and Redis caching.',
+    text: 'Go services for a live flight and transfer booking engine. Flights: TripJack, Discover Saudi (built end to end), Akasa Air, FlyArystan, SalamAir and ASL Airlines, plus production fixes for IndiGo, flydubai, Ethiopian NDC, CityTravel, TravelSwitch and NuFlights. Transfers: Amadeus (live) and Transferz. Also pricing and commission logic and Redis caching.',
     tags: ['Go', 'PostgreSQL', 'Redis', 'MongoDB', 'Azure Blob'],
   },
   {
