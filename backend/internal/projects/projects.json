@@ -170,14 +170,16 @@
   {
     "slug": "expense-tracker",
     "title": "Expense Tracker",
-    "tagline": "Personal finance dashboard with secure JWT auth",
-    "description": "Track spending by category and month. A Spring Boot API with stateless JWT security serves a dashboard with monthly totals, a category donut, a 6-month trend chart, and add, edit and delete for expenses. Every query is scoped to the logged-in user.",
+    "tagline": "Personal and shared expenses, settled in the fewest payments",
+    "description": "Budgets that project where the month will end, recurring bills, bank-statement import and Splitwise-style groups. Settle-up uses a bitmask DP to find the provably minimal set of payments, and money is integer paise end to end. Spring Boot on Postgres, with unit, API and Playwright end-to-end tests in CI.",
     "category": "fullstack",
     "status": "demo",
     "highlights": [
-      "Fixed critical security bugs: cross-user data access, ADMIN self-registration, token crashes",
-      "Monthly summary endpoint: totals, daily average, top category, 6-month trend",
-      "MockMvc integration tests run against Postgres in CI"
+      "Minimal settle-up via subset DP (n ≤ 18), verified against brute force; beats the usual greedy method",
+      "Four split types with paisa-exact largest-remainder rounding; optimistic locking on concurrent edits",
+      "Indian bank CSV import: merchant clean-up, categories learned from history, idempotent commits under concurrency",
+      "Budgets with run-rate projection, recurring expenses with month-end clamping, z-score spending insights",
+      "39 JUnit/MockMvc tests on Postgres plus a Playwright E2E suite; one-click demo account"
     ],
     "stack": [
       "Java",
@@ -188,11 +190,12 @@
       "Astro",
       "React",
       "Recharts",
-      "Tailwind"
+      "Tailwind",
+      "Playwright"
     ],
     "repo": "https://github.com/razi-king/expense-tracker",
     "featured": true,
-    "live": "https://razi-king.github.io/expense-tracker/"
+    "live": "https://razi-king.github.io/expense-tracker/login"
   },
   {
     "slug": "realtime-chat",
