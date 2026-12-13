@@ -30,6 +30,7 @@ jobs:
           https://razi-expense-api-51jr.onrender.com/healthz
           https://razi-vendorhub-api-51jr.onrender.com/healthz
           https://razi-vendorhub-51jr.onrender.com/
+          https://razi-shop-api-51jr.onrender.com/healthz
           https://crrickhel-api.onrender.com/health
           https://crrickhel-frontend.vercel.app/
           https://crrickhel-frontend.vercel.app/api/public/live

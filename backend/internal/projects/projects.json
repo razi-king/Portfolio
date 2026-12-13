@@ -223,25 +223,28 @@
   },
   {
     "slug": "ecommerce-storefront",
-    "title": "Kumo Fashion Store",
-    "tagline": "A shop you can actually use, from browsing to checkout",
-    "description": "Browse, filter and sort products, pick a size and colour, manage your bag and check out with validated delivery details. Cart state uses useReducer and Context, persisted to localStorage, with stock limits enforced.",
-    "category": "frontend",
-    "status": "live",
+    "title": "Kumo: a store that can't oversell",
+    "tagline": "Fashion store with a Go + PostgreSQL backend built for the hard cases",
+    "description": "A React storefront on a Go and PostgreSQL backend. Checkout holds stock for 10 minutes while you pay, so two buyers can never get the last item; pressing Pay twice never charges twice; a 5-use coupon can't be used a sixth time. The How it works page runs a live race: 12 shoppers check out an almost-sold-out item at the same instant, and only as many win as there are units.",
+    "category": "fullstack",
+    "status": "demo",
     "highlights": [
-      "Filters live in the URL, so any view can be shared",
-      "Cart, checkout with validation, order confirmation",
-      "Responsive down to phone size"
+      "Stock reservations with row locks taken in id order: no oversell, no deadlock (tested with 50 buyers racing for 5 units)",
+      "Idempotency keys stored in the same transaction: retries and double clicks replay, never repeat",
+      "Order state machine with audit timeline, refunds that restock, and a transactional outbox for emails",
+      "Typo-tolerant search (full-text + trigrams), facet counts and keyset pagination",
+      "Admin dashboard with window-function analytics; Prometheus metrics; tests run with -race on real Postgres in CI"
     ],
     "stack": [
+      "Go",
+      "PostgreSQL",
       "React 19",
-      "React Router 7",
-      "Tailwind CSS 4",
-      "Context + useReducer",
-      "Vite"
+      "Docker",
+      "GitHub Actions",
+      "Tailwind CSS"
     ],
     "repo": "https://github.com/razi-king/E_Com",
-    "live": "https://razi-king.github.io/E_Com/",
+    "live": "https://razi-king.github.io/E_Com/how-it-works",
     "featured": false
   },
   {

@@ -272,4 +272,5 @@ export const WAKE_URLS = [
   'https://razi-go-microservices-51jr.onrender.com/healthz',
   'https://razi-expense-api-51jr.onrender.com/healthz',
   'https://razi-vendorhub-api-51jr.onrender.com/healthz',
+  'https://razi-shop-api-51jr.onrender.com/healthz',
 ]
