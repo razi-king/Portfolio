@@ -132,6 +132,27 @@ services:
         value: SCRAM-SHA-256
 
   - type: web
+    name: razi-shop-api
+    repo: https://github.com/razi-king/E_Com
+    branch: main
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    buildFilter:
+      paths: ["backend/**"]
+    envVars:
+      - key: DATABASE_URL          # Neon, set in the Render dashboard, never in git
+        sync: false
+      - key: ADMIN_TOKEN           # public on purpose: the admin panel is part of the demo
+        value: kumo-demo-admin
+      - key: ALLOWED_ORIGINS
+        value: https://razi-king.github.io,https://www.raziking.com
+
+  - type: web
     name: razi-expense-api
     repo: https://github.com/razi-king/expense-tracker
     runtime: docker
